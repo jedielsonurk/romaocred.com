@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Romão Cred | Empresa Simples de Crédito</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-dark: #0d0d0d;
+            --panel-dark: #141414;
+            --border-color: #262626;
+            --text-silver: #e5e5e5;
+            --text-muted: #8c8c8c;
+            --platinum-accent: #ffffff;
+            --gold-accent: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-silver);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+
+        header {
+            background-color: var(--bg-dark);
+            padding: 55px 20px 35px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand-container {
+            display: inline-block;
+            text-align: center;
+        }
+
+        .brand-main {
+            font-family: 'Playfair Display', 'Times New Roman', serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--platinum-accent);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #fff 30%, #cfcfcf 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .brand-sub {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 10px;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 660px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .pitch-text {
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin: 10px 0 25px 0;
+            font-weight: 400;
+        }
+
+        .simulator-card {
+            background: var(--panel-dark);
+            border-radius: 24px;
+            padding: 30px 26px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .capital-category {
+            background: rgba(255,255,255,0.03);
+            border-radius: 40px;
+            padding: 6px 16px;
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+            color: var(--gold-accent);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            text-transform: uppercase;
+        }
+
+        .input-group {
+            margin-bottom: 28px;
+        }
+
+        .label-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+        }
+
+        label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-silver);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .value-display {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--platinum-accent);
+            font-family: monospace;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            border-radius: 4px;
+            background: var(--border-color);
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--platinum-accent);
+            border: 2px solid var(--bg-dark);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .results-panel {
+            background: #0a0a0a;
+            border-radius: 20px;
+            padding: 22px 20px;
+            margin-top: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-row:last-of-type {
+            border-bottom: none;
+            padding-top: 15px;
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-silver);
+        }
+
+        .result-value.highlight {
+            font-size: 1.7rem;
+            color: var(--platinum-accent);
+            font-weight: 800;
+            font-family: monospace;
+        }
+
+        .btn-action {
+            display: block;
+            width: 100%;
+            background: linear-gradient(90deg, #e0e0e0 0%, #ffffff 100%);
+            color: #0a0a0a;
+            text-align: center;
+            padding: 16px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-decoration: none;
+            margin-top: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.25s;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+        }
+
+        .btn-action:hover {
+            background: linear-gradient(90deg, #ffffff 0%, #f5f5f5 100%);
+            transform: scale(1.01);
+        }
+
+        .contact-bar {
+            margin-top: 24px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 16px;
+            padding: 14px 18px;
+            font-size: 0.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            gap: 12px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .contact-item a {
+            color: var(--platinum-accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .payment-notice {
+            margin-top: 20px;
+            background: rgba(34, 197, 94, 0.06);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 40px;
+            padding: 10px 18px;
+            font-size: 0.7rem;
+            color: #86efac;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px 30px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 480px) {
+            .brand-main {
+                font-size: 2rem;
+            }
+            .simulator-card {
+                padding: 20px 18px;
+            }
+            .result-value.highlight {
+                font-size: 1.3rem;
+            }
+            .contact-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-container">
+            <div class="brand-main">[%] ROMÃO</div>
+            <div class="brand-sub">EMPRESA SIMPLES DE CRÉDITO</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <p class="pitch-text">Crédito estruturado, ágil e focado no fluxo de caixa de lojistas e empresários.<br>Transparência total para impulsionar seu negócio.</p>
+
+        <div class="simulator-card">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <div class="capital-category" id="capitalTypeTag">Microcrédito Inicial</div>
+                <span style="font-size: 0.7rem; color:#5f5f5f;">🔒 seguro e regulado</span>
+            </div>
+
+            <!-- Input Valor -->
+            <div class="input-group">
+                <div class="label-container">
+                    <label for="amount">Capital Solicitado</label>
+                    <span class="value-display" id="amount-label">R$ 1.000</span>
+                </div>
+                <input type="range" id="amount" min="500" max="20000" step="100" value="1000">
+                <div style="display: flex; justify-content: space-between; font-size:0.6rem; color:#5a5a5a; margin-top: 6px;">
+                    <span>R$ 500</span>
+                    <span>R$ 20.000</span>
+                </div>
+            </div>
+
+            <!-- Input Semanas -->
+            <div class="input-group">
+                <div class="label-container">
+                    <label for="weeks">Prazo de Amortização</label>
+                    <span class="value-display" id="weeks-label">4 semanas</span>
+                </div>
+                <input type="range" id="weeks" min="1" max="10" step="1" value="4">
+                <div style="display: flex; justify-content: space-between; font-size:0.6rem; color:#5a5a5a; margin-top: 4px;">
+                    <span>1 semana</span>
+                    <span id="maxWeeksLabel">10 semanas</span>
+                </div>
+            </div>
+
+            <!-- Resultados -->
+            <div class="results-panel">
+                <div class="result-row">
+                    <span class="result-label">Encargo Semanal</span>
+                    <span class="result-value" id="rate-display">3,0% p/ sem</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Montante Total</span>
+                    <span class="result-value" id="total-display">R$ 1.120,00</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Parcela Fixa Semanal</span>
+                    <span class="result-value highlight" id="installment-display">R$ 280,00</span>
+                </div>
+            </div>
+
+            <a href="#" id="whatsapp-link" target="_blank" class="btn-action">
+                📲 Solicitar Proposta Comercial via WhatsApp
+            </a>
+
+            <div class="contact-bar">
+                <div class="contact-item">📞 Comercial: <a href="https://wa.me/5562998712582" target="_blank">(62) 99871-2582</a></div>
+                <div class="contact-item">✉️ E-mail: <a href="mailto:romaofinance.esc@gmail.com">romaofinance.esc@gmail.com</a></div>
+            </div>
+
+            <div class="payment-notice">
+                🔐 Amortização integrada via Pix Dinâmico e link de pagamento recorrente. Fluxo 100% digital.
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 Romão Cred — Empresa Simples de Crédito. Operações exclusivas nos termos da Lei Complementar nº 167/2019.</p>
+            <p style="margin-top:8px">Crédito consciente: análise personalizada para lojistas e pequenos negócios.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Elementos DOM
+        const amountInput = document.getElementById('amount');
+        const weeksInput = document.getElementById('weeks');
+        const amountLabel = document.getElementById('amount-label');
+        const weeksLabel = document.getElementById('weeks-label');
+        const capitalTypeTag = document.getElementById('capitalTypeTag');
+        const maxWeeksLabel = document.getElementById('maxWeeksLabel');
+        
+        const rateDisplay = document.getElementById('rate-display');
+        const totalDisplay = document.getElementById('total-display');
+        const installmentDisplay = document.getElementById('installment-display');
+        const whatsappLink = document.getElementById('whatsapp-link');
+        
+        // WhatsApp config
+        const WHATSAPP_NUMBER = "5562998712582";
+
+        function formatCurrency(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        /**
+         * Retorna a configuração completa baseada na faixa de capital
+         * Implementa EXATAMENTE as regras de negócio da matriz de crédito
+         */
+        function getCreditConfig(amount) {
+            // Faixa 1: R$ 500 a R$ 5.000
+            if (amount >= 500 && amount <= 5000) {
+                return {
+                    name: "Microcrédito Inicial",
+                    maxWeeks: 10,
+                    getRate: (weeks) => weeks <= 5 ? 0.03 : 0.04
+                };
+            }
+            // Faixa 2: R$ 5.001 a R$ 10.000
+            else if (amount >= 5001 && amount <= 10000) {
+                return {
+                    name: "Giro Comercial Médio",
+                    maxWeeks: 10,
+                    getRate: (weeks) => weeks <= 5 ? 0.025 : 0.035
+                };
+            }
+            // Faixa 3: R$ 10.001 a R$ 20.000
+            else if (amount >= 10001 && amount <= 20000) {
+                return {
+                    name: "Giro Expandido / Capital Premium",
+                    maxWeeks: 16,
+                    getRate: (weeks) => weeks <= 8 ? 0.02 : 0.025
+                };
+            }
+            // Fallback (não deve ocorrer pois min=500 max=20000)
+            return {
+                name: "Microcrédito Inicial",
+                maxWeeks: 10,
+                getRate: (weeks) => weeks <= 5 ? 0.03 : 0.04
+            };
+        }
+
+        /**
+         * Função principal de atualização do simulador
+         * Recalcula tudo instantaneamente via Event Listeners
+         */
+        function updateSimulator() {
+            // Obtém os valores atuais dos inputs
+            let amount = parseFloat(amountInput.value);
+            let weeks = parseInt(weeksInput.value);
+            
+            // Validação de segurança
+            if (isNaN(amount)) amount = 500;
+            if (isNaN(weeks)) weeks = 1;
+            
+            // Obtém a configuração baseada no valor do capital
+            const config = getCreditConfig(amount);
+            const maxAllowedWeeks = config.maxWeeks;
+            
+            // 1. Atualiza o limite máximo do controle de semanas (weeksInput.max)
+            weeksInput.max = maxAllowedWeeks;
+            
+            // Atualiza o texto exibido do limite máximo
+            maxWeeksLabel.textContent = `${maxAllowedWeeks} ${maxAllowedWeeks === 1 ? 'semana' : 'semanas'}`;
+            
+            // 2. Se o prazo selecionado ultrapassar o novo limite, força para o máximo permitido
+            if (weeks > maxAllowedWeeks) {
+                weeks = maxAllowedWeeks;
+                weeksInput.value = weeks;
+            }
+            
+            // Atualiza o texto da categoria na interface
+            capitalTypeTag.textContent = config.name;
+            
+            // 3. Calcula a taxa semanal baseada na regra da faixa
+            const rate = config.getRate(weeks);
+            
+            // 4. Fórmula de juros simples acumulados pelas semanas
+            // Montante = Capital * (1 + (Taxa Semanal * Quantidade de Semanas))
+            const totalToPay = amount * (1 + (rate * weeks));
+            
+            // 5. Parcela semanal fixa = Montante / Semanas
+            const installment = totalToPay / weeks;
+            
+            // Atualiza todos os displays da interface
+            amountLabel.textContent = formatCurrency(amount);
+            weeksLabel.textContent = `${weeks} ${weeks === 1 ? 'semana' : 'semanas'}`;
+            rateDisplay.textContent = `${(rate * 100).toFixed(1).replace('.', ',')}% p/ sem`;
+            totalDisplay.textContent = formatCurrency(totalToPay);
+            installmentDisplay.textContent = formatCurrency(installment);
+            
+            // Monta a mensagem para WhatsApp com todos os detalhes da proposta
+            const proposalMsg = `🏦 *ROMÃO CRED - PROPOSTA COMERCIAL* 🏦\n\n` +
+                        `Olá! Com base no simulador oficial, solicito uma análise de crédito:\n\n` +
+                        `▪ *Categoria:* ${config.name.toUpperCase()}\n` +
+                        `▪ *Capital solicitado:* ${formatCurrency(amount)}\n` +
+                        `▪ *Prazo de amortização:* ${weeks} semanas (máx. ${maxAllowedWeeks} semanas)\n` +
+                        `▪ *Taxa semanal aplicada:* ${(rate * 100).toFixed(1)}%\n` +
+                        `▪ *Parcela semanal fixa:* ${formatCurrency(installment)}\n` +
+                        `▪ *Montante total (capital + juros):* ${formatCurrency(totalToPay)}\n\n` +
+                        `Fórmula: ${formatCurrency(amount)} × (1 + ${(rate * 100).toFixed(1)}% × ${weeks}) = ${formatCurrency(totalToPay)}\n\n` +
+                        `Aguardo contato para formalizar a proposta. Obrigado!`;
+            
+            // Atualiza o link do WhatsApp com a mensagem codificada
+            whatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(proposalMsg)}`;
+        }
+        
+        /**
+         * Event Listeners para recalcular instantaneamente
+         * Ambos os sliders disparam a atualização via evento 'input'
+         */
+        amountInput.addEventListener('input', updateSimulator);
+        weeksInput.addEventListener('input', updateSimulator);
+        
+        /**
+         * Inicialização do simulador com valores padrão
+         * Capital: R$ 1.000 | Prazo: 4 semanas
+         */
+        window.onload = () => {
+            amountInput.value = 1000;
+            weeksInput.value = 4;
+            updateSimulator();
+        };
+        
+        // Executa a atualização inicial imediatamente
+        updateSimulator();
+    </script>
+</body>
+</html>
